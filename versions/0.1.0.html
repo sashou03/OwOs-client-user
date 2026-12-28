@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwOs 0.1.0</title>
+<meta name="description" content="OwOs 0.1.0 : ISO Debian 12 (bookworm) avec session live, assistant de premier lancement, questionnaire 10 questions, commandes simplifiées.">
+<style>
+  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --gris-clair:#F5F5F5; --gris-bordure:#E0E0E0; --gris-moyen:#6B6B6B; --accent:#0066CC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--noir); background:var(--blanc); line-height:1.55; }
+  header.site { background:linear-gradient(135deg, #1A1A1A 0%, #424242 100%); color:#fff; padding:2.4rem 1.25rem 2rem; }
+  header.site h1 { margin:0 0 .4rem; font-size:1.7rem; }
+  header.site p { margin:0; color:#d9d9d9; max-width:46rem; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  h2 { font-size:1.15rem; margin:2rem 0 .8rem; }
+  .carte { border:1px solid var(--gris-bordure); border-radius:12px; background:var(--gris-clair); padding:1.1rem 1.2rem; margin:.7rem 0 1.2rem; }
+  .badge { display:inline-block; background:var(--noir); color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.85rem; }
+  a { color:var(--accent); }
+  a.bouton { display:inline-block; background:var(--noir); color:#fff; text-decoration:none; padding:.6rem 1rem; border-radius:8px; margin:.35rem .4rem 0 0; }
+  a.bouton.secondaire { background:var(--blanc); color:var(--noir); border:1px solid var(--gris-bordure); }
+  ul, ol { margin:.4rem 0 .6rem; padding-left:1.2rem; }
+  code, pre { background:#fff; border:1px solid var(--gris-bordure); border-radius:6px; font-size:.9rem; }
+  code { padding:0 .3rem; }
+  pre { padding:.8rem 1rem; overflow:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid var(--gris-bordure); padding:.5rem .7rem; text-align:left; background:#fff; }
+  th { background:var(--gris-clair); }
+  footer { color:var(--gris-moyen); font-size:.9rem; padding:1.5rem 1.25rem; border-top:1px solid var(--gris-bordure); }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>OwOs 0.1.0</h1>
+  <p>Version de base : ISO Debian 12 (bookworm) avec session live, assistant de premier lancement et questionnaire de 10 questions.</p>
+</header>
+
+<main>
+  <p>
+    <a class="bouton" href="https://github.com/sashou03/OwOs-client-user/releases/download/v0.1.0/OwOs-0.1.0.iso">Télécharger OwOs-0.1.0.iso</a>
+    <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.0">Page de la release (ISO + empreinte SHA-256)</a>
+    <a class="bouton secondaire" href="../index.html">Retour aux versions</a>
+  </p>
+
+  <h2>Ce que fait la version 0.1.0</h2>
+  <div class="carte">
+    <ul>
+      <li>Base <strong>Debian 12 (bookworm)</strong></li>
+      <li>Session live au démarrage avec le bureau GNOME, l'utilisateur live est connecté automatiquement</li>
+      <li>Assistant de premier lancement : diagnostic matériel, <strong>questionnaire de 10 questions</strong> (usage, familiarité macOS / Windows / terminal, accessibilité, type de disque), moteur de score, installation de l'environnement recommandé et des profils de logiciels</li>
+      <li>Commandes simplifiées : <code>uu</code>, <code>ii</code>, <code>rr</code>, <code>ss</code>, <code>nn</code>, <code>ncdu</code>, <code>info-pc</code></li>
+      <li>Droits encadrés : root verrouillé, groupes <code>maintenance</code> et <code>helpdesk</code> avec des droits limités à des commandes précises, sudo journalisé</li>
+      <li>Applications Craft : WordCraft (écriture de documents) et MailCraft (mails) via Flatpak, <code>sudo owos-apps</code></li>
+    </ul>
+  </div>
+
+  <h2>Installer</h2>
+  <ol>
+    <li>Vérifier l'empreinte : <code>sha256sum OwOs-0.1.0.iso</code> (comparer avec l'empreinte publiée sur la release)</li>
+    <li>Écrire l'ISO sur une clé USB de 8 Go minimum (balenaEtcher, Rufus ou <code>dd</code>) et démarrer la machine sur la clé</li>
+    <li>Utiliser la session live, puis lancer « Installer sur le disque » pour installer sur le disque dur</li>
+    <li>Après l'installation, suivre l'assistant : questionnaire, choix de l'environnement, installation des logiciels</li>
+  </ol>
+
+  <h2>Limites connues de la 0.1.0</h2>
+  <div class="carte">
+    <ul>
+      <li>« Installer sur le disque » depuis la session live n'ouvre pas de fenêtre sur certaines machines : l'installation sur le disque n'est pas fiable</li>
+      <li>Le bureau est présent dans l'ISO dès le démarrage : ISO plus lourde, choix d'environnement non adapté machine par machine</li>
+      <li>Pas de question sur le système utilisé aujourd'hui, pas d'intégration mobile (KDE Connect)</li>
+    </ul>
+    <p><strong>Pour un usage actuel, utiliser la version 0.1.1 :</strong> installation directe depuis l'installateur en mode texte, bureau installé après le questionnaire de 11 questions, KDE Connect pour les utilisateurs venant du Téléphone. <a href="0.1.1.html">Page de la 0.1.1</a></p>
+  </div>
+
+  <h2>Commandes simplifiées</h2>
+  <table>
+    <tr><th>Taper</th><th>Effet</th></tr>
+    <tr><td><code>uu</code></td><td>Mettre à jour la liste des paquets et installer les mises à jour</td></tr>
+    <tr><td><code>uu -s</code></td><td>Simuler la mise à jour (rien n'est installé)</td></tr>
+    <tr><td><code>ii &lt;logiciel&gt;</code></td><td>Installer des logiciels</td></tr>
+    <tr><td><code>rr &lt;logiciel&gt;</code></td><td>Supprimer des logiciels</td></tr>
+    <tr><td><code>ss &lt;mot&gt;</code></td><td>Chercher des logiciels</td></tr>
+    <tr><td><code>nn</code></td><td>Nettoyage (paquets inutiles + cache)</td></tr>
+    <tr><td><code>info-pc</code></td><td>Diagnostic matériel, lisible ou <code>--json</code></td></tr>
+  </table>
+  <p>Opérations qui modifient le système : <code>sudo uu -y</code>, <code>sudo ii &lt;logiciel&gt;</code>, <code>sudo rr &lt;logiciel&gt;</code>, <code>sudo nn</code>. Journal : <code>/var/log/owos.log</code>.</p>
+</main>
+
+<footer>OwOs 0.1.0 — dépôt <a href="https://github.com/sashou03/OwOs-client-user">sashou03/OwOs-client-user</a> · 2026-12-27</footer>
+</body>
+</html>
