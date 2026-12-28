@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwOs Client — versions</title>
+<meta name="description" content="OwOs Client : distribution Debian guidée. Chaque version a sa page : nouveautés, installation, téléchargement de l'ISO.">
+<style>
+  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --gris-clair:#F5F5F5; --gris-bordure:#E0E0E0; --gris-moyen:#6B6B6B; --accent:#0066CC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--noir); background:var(--blanc); line-height:1.55; }
+  header.site { background:linear-gradient(135deg, #1A1A1A 0%, #424242 100%); color:#fff; padding:2.5rem 1.25rem 2rem; }
+  header.site h1 { margin:0 0 .4rem; font-size:1.7rem; letter-spacing:.02em; }
+  header.site p { margin:0; color:#d9d9d9; max-width:46rem; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  h2 { font-size:1.15rem; margin:2rem 0 .8rem; }
+  .carte { border:1px solid var(--gris-bordure); border-radius:12px; background:var(--gris-clair); padding:1.1rem 1.2rem; margin:.7rem 0 1.2rem; }
+  .carte h3 { margin:.2rem 0 .4rem; font-size:1.05rem; }
+  .version { font-size:1.35rem; }
+  .etape { display:inline-block; background:var(--noir); color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.85rem; }
+  a { color:var(--accent); }
+  a.bouton { display:inline-block; background:var(--noir); color:#fff; text-decoration:none; padding:.6rem 1rem; border-radius:8px; margin:.35rem .4rem 0 0; }
+  a.bouton.secondaire { background:var(--blanc); color:var(--noir); border:1px solid var(--gris-bordure); }
+  ul { margin:.4rem 0 .6rem; padding-left:1.2rem; }
+  code { background:#fff; border:1px solid var(--gris-bordure); border-radius:4px; padding:0 .3rem; font-size:.9rem; }
+  footer { color:var(--gris-moyen); font-size:.9rem; padding:1.5rem 1.25rem; border-top:1px solid var(--gris-bordure); }
+  .grille { display:grid; gap:1rem; grid-template-columns:1fr; }
+  @media (min-width: 720px) { .grille { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>OwOs Client</h1>
+  <p>Distribution Debian guidée : l'installateur en mode texte, puis un questionnaire de 11 questions qui choisit l'environnement adapté au matériel et à l'usage. Chaque version a sa propre page.</p>
+</header>
+
+<main>
+  <h2>Versions</h2>
+  <div class="grille">
+    <div class="carte">
+      <h3 class="version">0.1.1</h3>
+      <p><span class="etape">Version client</span></p>
+      <ul>
+        <li>ISO Debian 13 (trixie), démarrage direct sur le debian-installer en mode texte</li>
+        <li>Questionnaire 11 questions (dont « Quel système utilises-tu aujourd'hui ? »)</li>
+        <li>Bureau choisi par le moteur de score, installé après le questionnaire</li>
+        <li>Brave comme navigateur par défaut, Craft apps (WordCraft, MailCraft), fond d'écran OwOs</li>
+      </ul>
+      <a class="bouton" href="versions/0.1.1.html">Voir la version 0.1.1</a>
+      <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.1">Télécharger l'ISO</a>
+    </div>
+    <div class="carte">
+      <h3 class="version">0.1.0</h3>
+      <p><span class="etape">Version de base (dépôt OwOs)</span></p>
+      <ul>
+        <li>Session live + GNOME, questionnaire 10 questions</li>
+        <li>Commandes simplifiées uu / ii / rr / ss / nn, droits sudo par groupes</li>
+      </ul>
+      <a class="bouton secondaire" href="https://github.com/sashou03/OwOs/releases/tag/v0.1.0">Version 0.1.0</a>
+    </div>
+  </div>
+
+  <h2>Comment ça marche</h2>
+  <div class="carte">
+    <ul>
+      <li><strong>1. Setup</strong> : l'ISO boote sur l'installateur texte, prérempli (français, AZERTY, Europe/Paris, disque guidé). Aucun choix d'environnement.</li>
+      <li><strong>2. Questionnaire</strong> : au premier login, l'assistant lance <code>info-pc</code> puis 11 questions, le score sélectionne l'environnement.</li>
+      <li><strong>3. Installation du bureau</strong> : téléchargement de la tâche choisie (<code>task-*-desktop</code>), Brave, profil de logiciels, applications Craft.</li>
+      <li><strong>4. Redémarrage</strong> : session graphique sur le bureau choisi, fond d'écran OwOs appliqué.</li>
+    </ul>
+  </div>
+
+  <h2>Ressources</h2>
+  <div class="carte">
+    <p>Dépôt : <a href="https://github.com/sashou03/OwOs-client-user">sashou03/OwOs-client-user</a> —
+    <a href="https://github.com/sashou03/OwOs-client-user/releases">releases</a> —
+    <a href="https://github.com/sashou03/OwOs-client-user/issues">signaler un problème</a></p>
+    <p>Dépôt général du projet : <a href="https://github.com/sashou03/OwOs">sashou03/OwOs</a></p>
+  </div>
+</main>
+
+<footer>OwOs — Simple, rapide, élégant. Site de la branche client, publié avec GitHub Pages.</footer>
+</body>
+</html>

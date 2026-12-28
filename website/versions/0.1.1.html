@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwOs Client 0.1.1</title>
+<meta name="description" content="OwOs Client 0.1.1 : ISO Debian 13 (trixie), installateur mode texte, questionnaire 11 questions, bureau installé après l'installation.">
+<style>
+  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --gris-clair:#F5F5F5; --gris-bordure:#E0E0E0; --gris-moyen:#6B6B6B; --accent:#0066CC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--noir); background:var(--blanc); line-height:1.55; }
+  header.site { background:linear-gradient(135deg, #1A1A1A 0%, #424242 100%); color:#fff; padding:2.4rem 1.25rem 2rem; }
+  header.site h1 { margin:0 0 .4rem; font-size:1.7rem; }
+  header.site p { margin:0; color:#d9d9d9; max-width:46rem; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  h2 { font-size:1.15rem; margin:2rem 0 .8rem; }
+  .carte { border:1px solid var(--gris-bordure); border-radius:12px; background:var(--gris-clair); padding:1.1rem 1.2rem; margin:.7rem 0 1.2rem; }
+  .badge { display:inline-block; background:var(--noir); color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.85rem; }
+  a { color:var(--accent); }
+  a.bouton { display:inline-block; background:var(--noir); color:#fff; text-decoration:none; padding:.6rem 1rem; border-radius:8px; margin:.35rem .4rem 0 0; }
+  a.bouton.secondaire { background:var(--blanc); color:var(--noir); border:1px solid var(--gris-bordure); }
+  ul, ol { margin:.4rem 0 .6rem; padding-left:1.2rem; }
+  code, pre { background:#fff; border:1px solid var(--gris-bordure); border-radius:6px; font-size:.9rem; }
+  code { padding:0 .3rem; }
+  pre { padding:.8rem 1rem; overflow:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid var(--gris-bordure); padding:.5rem .7rem; text-align:left; background:#fff; }
+  th { background:var(--gris-clair); }
+  footer { color:var(--gris-moyen); font-size:.9rem; padding:1.5rem 1.25rem; border-top:1px solid var(--gris-bordure); }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>OwOs Client 0.1.1</h1>
+  <p>ISO Debian 13 (trixie) qui démarre directement sur le debian-installer en mode texte. Le bureau est choisi après l'installation par le questionnaire de 11 questions.</p>
+</header>
+
+<main>
+  <p>
+    <a class="bouton" href="https://github.com/sashou03/OwOs-client-user/releases/download/v0.1.1/OwOs-0.1.1.iso">Télécharger OwOs-0.1.1.iso</a>
+    <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.1">Page de la release (ISO + empreinte SHA-256)</a>
+    <a class="bouton secondaire" href="../index.html">Retour aux versions</a>
+  </p>
+
+  <h2>Nouveautés de la version 0.1.1</h2>
+  <div class="carte">
+    <ul>
+      <li>Base <strong>Debian 13 (trixie)</strong> au lieu de Debian 12</li>
+      <li>Setup en <strong>debian-installer mode texte</strong> : plus de session live, plus de bureau lancé au démarrage</li>
+      <li>Questionnaire <strong>11 questions</strong> : la 11ᵉ demande « Quel système utilises-tu aujourd'hui ? » (Windows, Mac, Linux, Téléphone, Aucun). Un utilisateur qui vient du Téléphone reçoit <strong>KDE Connect</strong></li>
+      <li>Le bureau choisi est <strong>téléchargé et installé après le questionnaire</strong> : ISO légère, installation adaptée à la machine</li>
+      <li><strong>Brave</strong> installé et défini comme navigateur par défaut (version client) ; Firefox et LibreOffice ne sont pas installés</li>
+      <li><strong>Fond d'écran OwOs</strong> appliqué automatiquement (GNOME, XFCE, LXQt) — tailles 1920x1080, 2560x1440, 3840x2160</li>
+    </ul>
+  </div>
+
+  <h2>Installation</h2>
+  <div class="carte">
+    <ol>
+      <li>Graver l'ISO (clé USB, 8 Go minimum) avec <code>dd</code> ou balenaEtcher, démarrer sur la clé.</li>
+      <li>L'installateur se lance : français, clavier AZERTY, fuseau Europe/Paris, partitionnement guidé disque entier. Il reste le mot de passe root et la création du premier utilisateur.</li>
+      <li>Premier démarrage après l'installation : pas de bureau. Se connecter en <code>root</code> sur la console → l'assistant se lance tout seul : diagnostic matériel, 11 questions, choix de l'environnement, installation du bureau et des applications.</li>
+      <li><code>sudo reboot</code> : session graphique sur le bureau choisi, fond d'écran OwOs.</li>
+    </ol>
+    <p>Vérifier l'empreinte avant d'installer :</p>
+    <pre>sha256sum OwOs-0.1.1.iso
+# comparer avec l'empreinte publiée sur la page de la release</pre>
+  </div>
+
+  <h2>Configurations matérielles</h2>
+  <div class="carte">
+    <table>
+      <tr><th>Machine</th><th>Environnement recommandé</th></tr>
+      <tr><td>1 cœur, 768 MiB, disque mécanique</td><td>LXQt</td></tr>
+      <tr><td>4 cœurs, 4 GiB, SSD</td><td>XFCE ou MATE selon le questionnaire</td></tr>
+      <tr><td>8 cœurs, 8 GiB, SSD, usage dev/jeu/admin</td><td>GNOME</td></tr>
+      <tr><td>Utilisateur venant du Téléphone</td><td>GNOME + KDE Connect</td></tr>
+    </table>
+  </div>
+
+  <h2>Commandes Simplifiées</h2>
+  <div class="carte">
+    <table>
+      <tr><th>Taper</th><th>Effet</th></tr>
+      <tr><td><code>uu</code></td><td>Mettre à jour la liste des paquets et installer les mises à jour</td></tr>
+      <tr><td><code>uu -s</code></td><td>Simuler la mise à jour (rien n'est installé)</td></tr>
+      <tr><td><code>ii firefox-esr</code></td><td>Installer des logiciels</td></tr>
+      <tr><td><code>rr vlc</code></td><td>Supprimer des logiciels</td></tr>
+      <tr><td><code>ss editeur</code></td><td>Chercher des logiciels</td></tr>
+      <tr><td><code>nn</code></td><td>Nettoyage (paquets inutiles + cache)</td></tr>
+      <tr><td><code>info-pc</code></td><td>Diagnostic matériel lisible ou <code>--json</code></td></tr>
+    </table>
+    <p>Opérations qui modifient le système : <code>sudo uu -y</code>, <code>sudo ii &lt;logiciel&gt;</code>, <code>sudo rr &lt;logiciel&gt;</code>, <code>sudo nn</code>. Journal : <code>/var/log/owos.log</code>.</p>
+  </div>
+
+  <h2>Relancer l'assistant</h2>
+  <div class="carte">
+    <pre>sudo rm /etc/owos/configured
+sudo owos-first-run</pre>
+    <p>Questionnaire seul : <code>sudo owos-questionnaire --gui</code>. Application du choix : <code>sudo owos-apply --env gnome --profile bureautique</code>.</p>
+  </div>
+
+  <h2>Changelog 0.1.1</h2>
+  <div class="carte">
+    <ul>
+      <li>Build : <code>--distribution trixie</code>, <code>--debian-installer netinst</code>, <code>--bootappend-install</code> (français, AZERTY, Europe/Paris, installation automatique)</li>
+      <li>Préseed : réponses préremplies, paquets de l'assistant, <code>late_command</code> qui copie OwOs dans le système installé (<code>/var/log/owos-install.log</code>)</li>
+      <li>Questionnaire : 11ᵉ question « système utilisé aujourd'hui » ; poids <code>systeme_*</code> dans le catalogue et le score</li>
+      <li>Application : <code>kdeconnect</code> si <code>systeme=telephone</code>, Brave via <code>owos-brave</code>, <code>systemctl set-default graphical.target</code></li>
+      <li>Fond d'écran : <code>owos-wallpaper</code> + autostart (gsettings / xfconf / pcmanfm-qt)</li>
+      <li>Liste de paquets allégée : environnements et apps GNOME retirés de l'ISO</li>
+    </ul>
+  </div>
+</main>
+
+<footer>OwOs Client 0.1.1 — dépôt <a href="https://github.com/sashou03/OwOs-client-user">sashou03/OwOs-client-user</a></footer>
+</body>
+</html>

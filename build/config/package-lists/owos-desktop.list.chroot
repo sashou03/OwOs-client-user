@@ -1,0 +1,24 @@
+# OwOs - ISO légère : outils de l'assistant OwOs uniquement
+# L'ISO demarre sur le debian-installer en mode texte (setup normal, sans choix
+# d'environnement). Apres l'installation, le questionnaire (whiptail sur la console)
+# choisit l'environnement et owos-apply l'installe avec les taches Debian
+# (task-gnome-desktop, task-xfce-desktop, task-lxqt-desktop, task-mate-desktop),
+# telechargees depuis les depots.
+# GNOME, XFCE, LXQt et MATE ne sont PAS dans l'ISO : l'ISO reste petite (~600 Mo).
+
+# Outils de l'assistant : questionnaire en console, diagnostic materiel, droits sudo
+whiptail
+pciutils
+usbutils
+sudo
+
+# Utilitaires : analyse de disque (ncdu), curl pour les hooks et les
+# telechargements (depot Brave ajoute par le hook 200-owos-brave.hook.chroot).
+# brave-browser est installe par ce hook, PAS ici : la liste des paquets est installee
+# AVANT les hooks, le depot Brave n'est pas encore connu d'apt a ce moment.
+ncdu
+curl
+ca-certificates
+
+# Applications Craft (WordCraft, MailCraft) via flatpak + remote ArtCraft (hook 300-owos-craft)
+flatpak

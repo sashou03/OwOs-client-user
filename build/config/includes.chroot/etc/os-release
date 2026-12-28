@@ -1,0 +1,13 @@
+PRETTY_NAME="OwOs"
+NAME="OwOs"
+ID=owos
+ID_LIKE=""
+VERSION="0.1.1 (OwOs)"
+VERSION_ID="0.1.1"
+VERSION_CODENAME=owo
+HOME_URL="https://github.com/sashou03/OwOs-client-user"
+SUPPORT_URL="https://github.com/sashou03/OwOs-client-user/issues"
+BUG_REPORT_URL="https://github.com/sashou03/OwOs-client-user/issues"
+PRIVACY_POLICY_URL="https://github.com/sashou03/OwOs-client-user"
+LOGO=owos
+ANSI_COLOR="0;37"
