@@ -73,6 +73,12 @@ Fonds d'ecran 16:9 (a montrer en apercu, en lien de telechargement) :
 - https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-2k.png (2560x1440)
 - https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-4k.png (3840x2160)
 - https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-preview.jpg (1280x720, apercu pour le site)
+Fond d'ecran "check en verre" (bleu, bulles, coche) :
+- https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-original.jpg (2688x1512, original)
+- https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-1920.png (1920x1080)
+- https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-2560.png (2560x1440)
+- https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-3840.png (3840x2160)
+- https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-preview.jpg (1280x720, apercu pour le site)
 
 PALETTE (monochrome, pas de couleurs vives)
 - texte principal #1A1A1A, fond #FFFFFF, fond secondaire / cartes #F5F5F5,
