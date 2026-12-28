@@ -1,91 +1,369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OwOs 0.1.0</title>
-<meta name="description" content="OwOs 0.1.0 : ISO Debian 12 (bookworm) avec session live, assistant de premier lancement, questionnaire 10 questions, commandes simplifiées.">
-<style>
-  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --gris-clair:#F5F5F5; --gris-bordure:#E0E0E0; --gris-moyen:#6B6B6B; --accent:#0066CC; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--noir); background:var(--blanc); line-height:1.55; }
-  header.site { background:linear-gradient(135deg, #1A1A1A 0%, #424242 100%); color:#fff; padding:2.4rem 1.25rem 2rem; }
-  header.site h1 { margin:0 0 .4rem; font-size:1.7rem; }
-  header.site p { margin:0; color:#d9d9d9; max-width:46rem; }
-  main { max-width:60rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-  h2 { font-size:1.15rem; margin:2rem 0 .8rem; }
-  .carte { border:1px solid var(--gris-bordure); border-radius:12px; background:var(--gris-clair); padding:1.1rem 1.2rem; margin:.7rem 0 1.2rem; }
-  .badge { display:inline-block; background:var(--noir); color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.85rem; }
-  a { color:var(--accent); }
-  a.bouton { display:inline-block; background:var(--noir); color:#fff; text-decoration:none; padding:.6rem 1rem; border-radius:8px; margin:.35rem .4rem 0 0; }
-  a.bouton.secondaire { background:var(--blanc); color:var(--noir); border:1px solid var(--gris-bordure); }
-  ul, ol { margin:.4rem 0 .6rem; padding-left:1.2rem; }
-  code, pre { background:#fff; border:1px solid var(--gris-bordure); border-radius:6px; font-size:.9rem; }
-  code { padding:0 .3rem; }
-  pre { padding:.8rem 1rem; overflow:auto; }
-  table { border-collapse:collapse; width:100%; }
-  th, td { border:1px solid var(--gris-bordure); padding:.5rem .7rem; text-align:left; background:#fff; }
-  th { background:var(--gris-clair); }
-  footer { color:var(--gris-moyen); font-size:.9rem; padding:1.5rem 1.25rem; border-top:1px solid var(--gris-bordure); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OwOs 0.1.0 — Version de base (archive)</title>
+  <meta name="description" content="Informations et limites connues d’OwOs 0.1.0 (version de base, Debian 12). Il est recommandé de passer à OwOs 0.1.1.">
+  <link rel="icon" type="image/png" sizes="64x64" href="https://sashou03.github.io/OwOs-client-user/branding/logo/owos-logo-mark-64.png">
+  <style>
+    :root {
+      --bg: #F5F5F5;
+      --surface: #FFFFFF;
+      --dark: #1A1A1A;
+      --border: #E0E0E0;
+      --text: #1A1A1A;
+      --text-muted: #595959;
+      --accent: #0066CC;
+      --accent-hover: #004F9E;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --max-width: 960px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1.125rem;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .page-hero {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 64px 0;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: #CCCCCC;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero p {
+      margin: 0;
+      color: #E0E0E0;
+      font-size: 1.08rem;
+    }
+
+    .section {
+      padding: 40px 0 0;
+    }
+
+    .section:last-of-type {
+      padding-bottom: 72px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--dark);
+      background: var(--bg);
+    }
+
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        gap: 12px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="site">
-  <h1>OwOs 0.1.0</h1>
-  <p>Version de base : ISO Debian 12 (bookworm) avec session live, assistant de premier lancement et questionnaire de 10 questions.</p>
-</header>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
-<main>
-  <p>
-    <a class="bouton" href="https://github.com/sashou03/OwOs-client-user/releases/download/v0.1.0/OwOs-0.1.0.iso">Télécharger OwOs-0.1.0.iso</a>
-    <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.0">Page de la release (ISO + empreinte SHA-256)</a>
-    <a class="bouton secondaire" href="../index.html">Retour aux versions</a>
-  </p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="https://sashou03.github.io/OwOs-client-user/branding/logo/owos-logo-mark-64.png" alt="Logo OwOs" width="36" height="36">
+        <span>OwOs</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+        <ul class="nav-links" id="menu-principal">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="0.1.1.html">Version 0.1.1</a></li>
+          <li><a href="0.1.0.html" aria-current="page">Version 0.1.0</a></li>
+          <li><a href="https://github.com/sashou03/OwOs-client-user/issues">Issues</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <h2>Ce que fait la version 0.1.0</h2>
-  <div class="carte">
-    <ul>
-      <li>Base <strong>Debian 12 (bookworm)</strong></li>
-      <li>Session live au démarrage avec le bureau GNOME, l'utilisateur live est connecté automatiquement</li>
-      <li>Assistant de premier lancement : diagnostic matériel, <strong>questionnaire de 10 questions</strong> (usage, familiarité macOS / Windows / terminal, accessibilité, type de disque), moteur de score, installation de l'environnement recommandé et des profils de logiciels</li>
-      <li>Commandes simplifiées : <code>uu</code>, <code>ii</code>, <code>rr</code>, <code>ss</code>, <code>nn</code>, <code>ncdu</code>, <code>info-pc</code></li>
-      <li>Droits encadrés : root verrouillé, groupes <code>maintenance</code> et <code>helpdesk</code> avec des droits limités à des commandes précises, sudo journalisé</li>
-      <li>Applications Craft : WordCraft (écriture de documents) et MailCraft (mails) via Flatpak, <code>sudo owos-apps</code></li>
-    </ul>
-  </div>
+  <main id="contenu-principal">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d’Ariane">
+          <a href="../index.html">Accueil</a> / <span aria-current="page">Version 0.1.0</span>
+        </nav>
+        <h1>OwOs 0.1.0</h1>
+        <p>Version de base publiée le 2026-12-27 · Session live Debian 12.</p>
+      </div>
+    </section>
 
-  <h2>Installer</h2>
-  <ol>
-    <li>Vérifier l'empreinte : <code>sha256sum OwOs-0.1.0.iso</code> (comparer avec l'empreinte publiée sur la release)</li>
-    <li>Écrire l'ISO sur une clé USB de 8 Go minimum (balenaEtcher, Rufus ou <code>dd</code>) et démarrer la machine sur la clé</li>
-    <li>Utiliser la session live, puis lancer « Installer sur le disque » pour installer sur le disque dur</li>
-    <li>Après l'installation, suivre l'assistant : questionnaire, choix de l'environnement, installation des logiciels</li>
-  </ol>
+    <section class="section">
+      <div class="container">
+        <div class="card callout">
+          <h2>Passer à OwOs 0.1.1</h2>
+          <p>Cette version est conservée à titre d’archive. Pour une installation fiable sur Debian 13 (Trixie) avec l’installateur en mode texte et le diagnostic matériel complet, utilisez la version <strong>0.1.1</strong>.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="0.1.1.html">Découvrir OwOs 0.1.1</a>
+            <a class="btn btn-outline" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.0">Release v0.1.0 (GitHub)</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <h2>Limites connues de la 0.1.0</h2>
-  <div class="carte">
-    <ul>
-      <li>« Installer sur le disque » depuis la session live n'ouvre pas de fenêtre sur certaines machines : l'installation sur le disque n'est pas fiable</li>
-      <li>Le bureau est présent dans l'ISO dès le démarrage : ISO plus lourde, choix d'environnement non adapté machine par machine</li>
-      <li>Pas de question sur le système utilisé aujourd'hui, pas d'intégration mobile (KDE Connect)</li>
-    </ul>
-    <p><strong>Pour un usage actuel, utiliser la version 0.1.1 :</strong> installation directe depuis l'installateur en mode texte, bureau installé après le questionnaire de 11 questions, KDE Connect pour les utilisateurs venant du Téléphone. <a href="0.1.1.html">Page de la 0.1.1</a></p>
-  </div>
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Contenu et limites connues</h2>
+          <ul>
+            <li><strong>Base :</strong> session live sous Debian 12.</li>
+            <li><strong>Questionnaire :</strong> 10 questions lors du lancement initial.</li>
+            <li><strong>Limite principale :</strong> l’installation sur disque depuis cette version est peu fiable.</li>
+            <li><strong>Recommandation :</strong> ne pas déployer la 0.1.0 en usage quotidien ; privilégier la version client 0.1.1.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <h2>Commandes simplifiées</h2>
-  <table>
-    <tr><th>Taper</th><th>Effet</th></tr>
-    <tr><td><code>uu</code></td><td>Mettre à jour la liste des paquets et installer les mises à jour</td></tr>
-    <tr><td><code>uu -s</code></td><td>Simuler la mise à jour (rien n'est installé)</td></tr>
-    <tr><td><code>ii &lt;logiciel&gt;</code></td><td>Installer des logiciels</td></tr>
-    <tr><td><code>rr &lt;logiciel&gt;</code></td><td>Supprimer des logiciels</td></tr>
-    <tr><td><code>ss &lt;mot&gt;</code></td><td>Chercher des logiciels</td></tr>
-    <tr><td><code>nn</code></td><td>Nettoyage (paquets inutiles + cache)</td></tr>
-    <tr><td><code>info-pc</code></td><td>Diagnostic matériel, lisible ou <code>--json</code></td></tr>
-  </table>
-  <p>Opérations qui modifient le système : <code>sudo uu -y</code>, <code>sudo ii &lt;logiciel&gt;</code>, <code>sudo rr &lt;logiciel&gt;</code>, <code>sudo nn</code>. Journal : <code>/var/log/owos.log</code>.</p>
-</main>
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/README.md">README.md</a></li>
+        <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/CHANGELOG.md">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/versions/0.1.0.md">versions/0.1.0.md</a></li>
+        <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/MANUEL-UTILISATEUR.md">MANUEL-UTILISATEUR.md</a></li>
+        <li><a href="https://github.com/sashou03/OwOs-client-user/issues">Issues</a></li>
+        <li><a href="https://github.com/sashou03/OwOs">Dépôt général OwOs</a></li>
+      </ul>
+      <div>OwOs 0.1.0 — Open System · Publication statique sans cookies ni suivi.</div>
+    </div>
+  </footer>
 
-<footer>OwOs 0.1.0 — dépôt <a href="https://github.com/sashou03/OwOs-client-user">sashou03/OwOs-client-user</a> · 2026-12-27</footer>
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("menu-principal");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        menu.classList.toggle("open", !expanded);
+      });
+    })();
+  </script>
 </body>
 </html>

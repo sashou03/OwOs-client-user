@@ -1,85 +1,843 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OwOs Client — versions</title>
-<meta name="description" content="OwOs Client : distribution Debian guidée. Chaque version a sa page : nouveautés, installation, téléchargement de l'ISO.">
-<style>
-  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --gris-clair:#F5F5F5; --gris-bordure:#E0E0E0; --gris-moyen:#6B6B6B; --accent:#0066CC; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--noir); background:var(--blanc); line-height:1.55; }
-  header.site { background:linear-gradient(135deg, #1A1A1A 0%, #424242 100%); color:#fff; padding:2.5rem 1.25rem 2rem; }
-  header.site h1 { margin:0 0 .4rem; font-size:1.7rem; letter-spacing:.02em; }
-  header.site p { margin:0; color:#d9d9d9; max-width:46rem; }
-  main { max-width:60rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-  h2 { font-size:1.15rem; margin:2rem 0 .8rem; }
-  .carte { border:1px solid var(--gris-bordure); border-radius:12px; background:var(--gris-clair); padding:1.1rem 1.2rem; margin:.7rem 0 1.2rem; }
-  .carte h3 { margin:.2rem 0 .4rem; font-size:1.05rem; }
-  .version { font-size:1.35rem; }
-  .etape { display:inline-block; background:var(--noir); color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.85rem; }
-  a { color:var(--accent); }
-  a.bouton { display:inline-block; background:var(--noir); color:#fff; text-decoration:none; padding:.6rem 1rem; border-radius:8px; margin:.35rem .4rem 0 0; }
-  a.bouton.secondaire { background:var(--blanc); color:var(--noir); border:1px solid var(--gris-bordure); }
-  ul { margin:.4rem 0 .6rem; padding-left:1.2rem; }
-  code { background:#fff; border:1px solid var(--gris-bordure); border-radius:4px; padding:0 .3rem; font-size:.9rem; }
-  footer { color:var(--gris-moyen); font-size:.9rem; padding:1.5rem 1.25rem; border-top:1px solid var(--gris-bordure); }
-  .grille { display:grid; gap:1rem; grid-template-columns:1fr; }
-  @media (min-width: 720px) { .grille { grid-template-columns:1fr 1fr; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A1A">
+  <title>OwOs — Distribution Linux Debian 13 guidée</title>
+  <meta name="description" content="OwOs est une distribution Linux basée sur Debian 13 (Trixie) livrée en ISO, avec installateur guidé et assistant de configuration intelligent.">
+  <link rel="icon" type="image/png" sizes="64x64" href="https://sashou03.github.io/OwOs-client-user/branding/logo/owos-logo-mark-64.png">
+  <style>
+    :root {
+      --bg: #F5F5F5;
+      --surface: #FFFFFF;
+      --dark: #1A1A1A;
+      --dark-elevated: #242424;
+      --border: #E0E0E0;
+      --text: #1A1A1A;
+      --text-muted: #595959;
+      --accent: #0066CC;
+      --accent-hover: #004F9E;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --max-width: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessibilité : lien d'évitement et focus visible */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* En-tête */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1.125rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Hero calibré pour owos-wallpaper-check-original.jpg */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: clamp(460px, 60vh, 640px);
+      background-color: #0D223B;
+      background-image: url("https://raw.githubusercontent.com/sashou03/OwOs-client-user/main/branding/wallpaper/owos-wallpaper-check-original.jpg");
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
+      color: #FFFFFF;
+      padding: 80px 0;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 22, 38, 0.76) 0%,
+        rgba(10, 22, 38, 0.54) 46%,
+        rgba(10, 22, 38, 0.12) 64%,
+        rgba(10, 22, 38, 0) 78%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      background: rgba(10, 22, 38, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero p {
+      margin: 0 0 32px;
+      font-size: 1.1rem;
+      color: #F2F6FA;
+      max-width: 54ch;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline-light {
+      background: rgba(10, 22, 38, 0.42);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.65);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline-light:hover {
+      background: #FFFFFF;
+      color: var(--dark);
+      border-color: #FFFFFF;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-dark {
+      background: var(--dark);
+      color: #FFFFFF;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 300;
+      letter-spacing: -0.015em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .section-dark .section-header p {
+      color: #CCCCCC;
+    }
+
+    /* Grille 4 étapes */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Présentation du système */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    .feature-list li {
+      margin-bottom: 12px;
+    }
+
+    .wallpaper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .wallpaper-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .wallpaper-meta {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .wallpaper-links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 12px;
+      font-weight: 500;
+    }
+
+    .wallpaper-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Versions (section sombre) */
+    .versions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .version-card {
+      background: var(--dark-elevated);
+      border: 1px solid #3A3A3A;
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .version-card.featured {
+      border-color: var(--accent);
+    }
+
+    .version-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .version-card h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 102, 204, 0.25);
+      color: #B3D4FF;
+      border: 1px solid rgba(0, 102, 204, 0.6);
+    }
+
+    .tag-muted {
+      background: #333333;
+      color: #E0E0E0;
+      border-color: #4D4D4D;
+    }
+
+    .version-date {
+      font-size: 0.9rem;
+      color: #CCCCCC;
+      margin: 0;
+    }
+
+    .version-card p {
+      margin: 0;
+      color: #E5E5E5;
+      font-size: 0.97rem;
+    }
+
+    .version-card .actions {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Tableau comparatif */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 36px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand img {
+      width: 180px;
+      height: auto;
+      margin-bottom: 12px;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-col li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive desktop */
+    @media (min-width: 720px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .versions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .split-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: 440px;
+        background-position: 75% center;
+        padding: 72px 0;
+      }
+
+      .hero::before {
+        background: rgba(10, 22, 38, 0.70);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        gap: 12px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="site">
-  <h1>OwOs Client</h1>
-  <p>Distribution Debian guidée : l'installateur en mode texte, puis un questionnaire de 11 questions qui choisit l'environnement adapté au matériel et à l'usage. Chaque version a sa propre page.</p>
-</header>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
-<main>
-  <h2>Versions</h2>
-  <div class="grille">
-    <div class="carte">
-      <h3 class="version">0.1.1</h3>
-      <p><span class="etape">Version client</span></p>
-      <ul>
-        <li>ISO Debian 13 (trixie), démarrage direct sur le debian-installer en mode texte</li>
-        <li>Questionnaire 11 questions (dont « Quel système utilises-tu aujourd'hui ? »)</li>
-        <li>Bureau choisi par le moteur de score, installé après le questionnaire</li>
-        <li>Brave comme navigateur par défaut, Craft apps (WordCraft, MailCraft), fond d'écran OwOs</li>
-      </ul>
-      <a class="bouton" href="versions/0.1.1.html">Voir la version 0.1.1</a>
-      <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.1">Télécharger l'ISO</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://sashou03.github.io/OwOs-client-user/branding/logo/owos-logo-mark-64.png" alt="Logo OwOs" width="36" height="36">
+        <span>OwOs</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+        <ul class="nav-links" id="menu-principal">
+          <li><a href="#fonctionnement">Comment ça marche</a></li>
+          <li><a href="#environnement">Système</a></li>
+          <li><a href="#versions">Versions</a></li>
+          <li><a href="versions/0.1.1.html">Télécharger 0.1.1</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="carte">
-      <h3 class="version">0.1.0</h3>
-      <p><span class="etape">Version de base · 2026-12-27</span></p>
-      <ul>
-        <li>Session live + GNOME, questionnaire 10 questions</li>
-        <li>Commandes simplifiées uu / ii / rr / ss / nn, droits sudo par groupes</li>
-      </ul>
-      <a class="bouton" href="versions/0.1.0.html">Voir la version 0.1.0</a>
-      <a class="bouton secondaire" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.0">Télécharger l'ISO</a>
+  </header>
+
+  <main id="contenu-principal">
+    <section class="hero" aria-labelledby="hero-titre">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">Debian 13 (Trixie) · Version 0.1.1</span>
+          <h1 id="hero-titre">Une distribution Linux guidée, prête dès le premier démarrage.</h1>
+          <p>OwOs est une distribution Linux basée sur Debian 13 (Trixie) livrée en ISO. Installez en français, répondez à 11 questions, et laissez l’assistant sélectionner et configurer l’environnement de bureau adapté à votre machine.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/sashou03/OwOs-client-user/releases/download/v0.1.1/OwOs-0.1.1.iso">Télécharger l’ISO 0.1.1</a>
+            <a class="btn btn-outline-light" href="versions/0.1.1.html">Voir la version 0.1.1</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fonctionnement" aria-labelledby="titre-etapes">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titre-etapes">Comment ça marche</h2>
+          <p>Quatre étapes simples pour passer de l’image ISO à un bureau prêt à l’emploi.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Installateur en mode texte</h3>
+            <p>L’ISO démarre sur l’installateur en mode texte, préconfiguré en français, clavier AZERTY, fuseau Europe/Paris et partitionnement guidé.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Diagnostic matériel</h3>
+            <p>Au premier démarrage, un assistant lance automatiquement <code>info-pc</code> pour analyser la mémoire, le processeur et la configuration de votre ordinateur.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Questionnaire (11 questions)</h3>
+            <p>Vous répondez à 11 questions simples sur vos usages. Un moteur de score combine ces réponses avec le diagnostic matériel.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">4</span>
+            <h3>Installation du bureau</h3>
+            <p>Le bureau retenu (GNOME, XFCE, LXQt ou MATE) est installé automatiquement avec les applications adaptées et le fond d’écran OwOs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="environnement" aria-labelledby="titre-environnement">
+      <div class="container split-grid">
+        <div>
+          <div class="section-header" style="margin-bottom: 24px;">
+            <h2 id="titre-environnement">Un environnement sobre et cohérent</h2>
+            <p>Les choix logiciels d’OwOs privilégient une installation claire et immédiatement utilisable.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Navigateur :</strong> Brave est installé comme navigateur par défaut.</li>
+            <li><strong>Sélection épurée :</strong> Firefox et LibreOffice ne sont pas installés.</li>
+            <li><strong>Applications Craft :</strong> WordCraft et MailCraft (licence Craft) sont installés en Flatpak.</li>
+            <li><strong>Lien téléphone :</strong> KDE Connect est installé si vous indiquez utiliser un téléphone.</li>
+            <li><strong>Identité visuelle :</strong> le fond d’écran officiel OwOs est appliqué automatiquement.</li>
+          </ul>
+        </div>
+
+        <figure class="wallpaper-card" style="margin: 0;">
+          <img src="https://sashou03.github.io/OwOs-client-user/branding/wallpaper/owos-wallpaper-preview.jpg" alt="Aperçu du fond d’écran OwOs représentant un cube en verre bleu sur fond noir" width="1280" height="720">
+          <figcaption class="wallpaper-meta">
+            <span>Fond d’écran OwOs</span>
+            <span class="wallpaper-links">
+              <a href="https://sashou03.github.io/OwOs-client-user/branding/wallpaper/owos-wallpaper.png">1080p</a>
+              <a href="https://sashou03.github.io/OwOs-client-user/branding/wallpaper/owos-wallpaper-2k.png">2K</a>
+              <a href="https://sashou03.github.io/OwOs-client-user/branding/wallpaper/owos-wallpaper-4k.png">4K</a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="versions" aria-labelledby="titre-versions">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titre-versions">Versions disponibles</h2>
+          <p>La version 0.1.1 est la version client recommandée pour toute nouvelle installation.</p>
+        </div>
+
+        <div class="versions-grid">
+          <article class="version-card featured">
+            <div class="version-top">
+              <h3>OwOs 0.1.1</h3>
+              <span class="tag">Version client · Recommandée</span>
+            </div>
+            <p class="version-date">Publiée le 2026-12-28</p>
+            <p>Basée sur Debian 13 (Trixie). Installateur en mode texte, diagnostic matériel <code>info-pc</code>, questionnaire de 11 questions, sélection automatique du bureau (GNOME, XFCE, LXQt, MATE), Brave, WordCraft, MailCraft et fond d’écran OwOs.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/sashou03/OwOs-client-user/releases/download/v0.1.1/OwOs-0.1.1.iso">Télécharger l’ISO</a>
+              <a class="btn btn-outline-light" href="versions/0.1.1.html">Voir la version</a>
+            </div>
+          </article>
+
+          <article class="version-card">
+            <div class="version-top">
+              <h3>OwOs 0.1.0</h3>
+              <span class="tag tag-muted">Version de base</span>
+            </div>
+            <p class="version-date">Publiée le 2026-12-27</p>
+            <p>Session live basée sur Debian 12 avec questionnaire de 10 questions. L’installation sur disque y est peu fiable ; il est recommandé d’utiliser la version 0.1.1.</p>
+            <div class="actions">
+              <a class="btn btn-outline-light" href="https://github.com/sashou03/OwOs-client-user/releases/tag/v0.1.0">Télécharger l’ISO</a>
+              <a class="btn btn-outline-light" href="versions/0.1.0.html">Voir la version</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-comparatif">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titre-comparatif">Comparatif des versions</h2>
+          <p>Les principales différences entre la version de base et la version client.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Critère</th>
+                <th scope="col">OwOs 0.1.0 (base)</th>
+                <th scope="col">OwOs 0.1.1 (client)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Date</th>
+                <td>2026-12-27</td>
+                <td>2026-12-28</td>
+              </tr>
+              <tr>
+                <th scope="row">Base Debian</th>
+                <td>Debian 12 (session live)</td>
+                <td>Debian 13 (Trixie)</td>
+              </tr>
+              <tr>
+                <th scope="row">Questionnaire</th>
+                <td>10 questions</td>
+                <td>11 questions + diagnostic matériel <code>info-pc</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Installation sur disque</th>
+                <td>Peu fiable</td>
+                <td>Installateur en mode texte guidé</td>
+              </tr>
+              <tr>
+                <th scope="row">Bureaux proposés</th>
+                <td>Sélection initiale</td>
+                <td>GNOME, XFCE, LXQt, MATE (moteur de score)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://sashou03.github.io/OwOs-client-user/branding/logo/owos-logo-text-512.png" alt="OwOs Open System" width="180" height="48">
+          <p>Distribution Linux basée sur Debian 13 (Trixie), livrée en ISO.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/README.md">README.md</a></li>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/CHANGELOG.md">CHANGELOG.md</a></li>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/MANUEL-UTILISATEUR.md">MANUEL-UTILISATEUR.md</a></li>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/versions/0.1.1.md">Notes 0.1.1 (.md)</a></li>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/blob/main/versions/0.1.0.md">Notes 0.1.0 (.md)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Projet</h3>
+          <ul>
+            <li><a href="versions/0.1.1.html">Page version 0.1.1</a></li>
+            <li><a href="versions/0.1.0.html">Page version 0.1.0</a></li>
+            <li><a href="https://github.com/sashou03/OwOs-client-user/issues">Signaler un problème (Issues)</a></li>
+            <li><a href="https://github.com/sashou03/OwOs">Dépôt général OwOs</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>OwOs — Open System · Publication statique sans cookies ni suivi.</span>
+      </div>
     </div>
-  </div>
+  </footer>
 
-  <h2>Comment ça marche</h2>
-  <div class="carte">
-    <ul>
-      <li><strong>1. Setup</strong> : l'ISO boote sur l'installateur texte, prérempli (français, AZERTY, Europe/Paris, disque guidé). Aucun choix d'environnement.</li>
-      <li><strong>2. Questionnaire</strong> : au premier login, l'assistant lance <code>info-pc</code> puis 11 questions, le score sélectionne l'environnement.</li>
-      <li><strong>3. Installation du bureau</strong> : téléchargement de la tâche choisie (<code>task-*-desktop</code>), Brave, profil de logiciels, applications Craft.</li>
-      <li><strong>4. Redémarrage</strong> : session graphique sur le bureau choisi, fond d'écran OwOs appliqué.</li>
-    </ul>
-  </div>
-
-  <h2>Ressources</h2>
-  <div class="carte">
-    <p>Dépôt : <a href="https://github.com/sashou03/OwOs-client-user">sashou03/OwOs-client-user</a> —
-    <a href="https://github.com/sashou03/OwOs-client-user/releases">releases</a> —
-    <a href="https://github.com/sashou03/OwOs-client-user/issues">signaler un problème</a></p>
-    <p>Dépôt général du projet : <a href="https://github.com/sashou03/OwOs">sashou03/OwOs</a></p>
-  </div>
-</main>
-
-<footer>OwOs — Simple, rapide, élégant. Site de la branche client, publié avec GitHub Pages.</footer>
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("menu-principal");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        menu.classList.toggle("open", !expanded);
+      });
+    })();
+  </script>
 </body>
 </html>
