@@ -1,272 +1,78 @@
-# OwOs Client 0.1.1
+# OwOs
 
-<div align="center">
-  <h3>🐾 Distribution Debian livrée en ISO prête à fonctionner 🐾</h3>
-  <p><em>Version 0.1.1 — détection matériel, questionnaire, choix de l'environnement</em></p>
-</div>
+**OwOs** est une distribution Linux basée sur **Debian 13 (Trixie)** qui s'installe avec une ISO et un assistant guidé. Elle détecte le matériel de la machine, pose 11 questions sur l'usage, puis installe l'environnement de bureau adapté, le navigateur et les applications utiles.
 
-**Dépôt client** (celui où l'on travaille) : `sashou03/OwOs-client-user`. Le dépôt général du projet est [sashou03/OwOs](https://github.com/sashou03/OwOs).
+- **Version actuelle : 0.1.1** — page de la version : https://sashou03.github.io/OwOs-client-user/versions/0.1.1.html
+- **Version précédente : 0.1.0** — page : https://sashou03.github.io/OwOs-client-user/versions/0.1.0.html
+- **Télécharger l'ISO** : https://github.com/sashou03/OwOs-client-user/releases/latest
+- **Historique des versions** : [CHANGELOG.md](CHANGELOG.md) — nouveautés détaillées dans `versions/`
 
-**Interface web par version** : `website/` (publié avec GitHub Pages). Page d'index `website/index.html`, page de la version 0.1.1 : `website/versions/0.1.1.html`. Chaque nouvelle version ajoute sa page dans `website/versions/` et sa carte dans l'index. Historique des versions : [CHANGELOG.md](CHANGELOG.md).
+## Ce que fait OwOs
 
-## 🎯 Objectif
+1. **L'ISO démarre sur l'installateur** : français, clavier AZERTY, fuseau Europe/Paris, partitionnement guidé du disque. Seuls le mot de passe root et la création du premier utilisateur sont demandés.
+2. **Assistant au premier démarrage** : diagnostic matériel (`info-pc`), puis un **questionnaire de 11 questions** sur l'usage (bureautique, web, développement, jeu, multimédia, administration), la familiarité (macOS, Windows, terminal), l'accessibilité, le type de disque et le système utilisé aujourd'hui (Windows, Mac, Linux, Téléphone, Aucun).
+3. **Choix de l'environnement** : un moteur de score classe GNOME, XFCE, LXQt et MATE selon le matériel et les réponses. L'environnement choisi est téléchargé et installé avec les logiciels du profil.
+4. **Session prête à utiliser** : connexion sur le bureau choisi, navigateur **Brave** par défaut, fond d'écran OwOs, commandes simplifiées.
 
-OwOs est une distribution Linux basée sur **Debian 13 (Trixie)**, version **0.1.1**, optimisée pour offrir une expérience utilisateur fluide et moderne.
+**Application essentielle** : Brave (navigateur), WordCraft (écriture de documents) et MailCraft (mails) sous licence Craft, installés en Flatpak. Firefox et LibreOffice ne sont pas installés.
 
-### ✨ Caractéristiques
+## Installer
 
-- ⚡ **ISO légère** : l'installateur en mode texte, le bureau est installé après le questionnaire
-- 💻 **Applications essentielles** : Brave, WordCraft, MailCraft (LibreOffice et Firefox ne sont pas installés)
-- 🔧 **Utilisateur final** : idéal pour usage quotidien (web, multimédia, bureautique)
-- 🧩 **Détection matériel** : `info-pc` relevé CPU/RAM/GPU/disque enregistré en JSON
-- 📋 **Questionnaire + moteur de score** : 11 questions, dont « quel système utilises-tu aujourd'hui ? » (Windows, Mac, Linux, Téléphone, Aucun) : un utilisateur qui vient du téléphone reçoit KDE Connect, et le score pondère les environnements (GNOME, XFCE, LXQt, MATE) selon le matériel et les habitudes
-- 🖼️ **Fond d'écran OwOs** : l'image du logo OwOs est appliquée au bureau (GNOME, XFCE, LXQt) — tailles : 1920x1080, 2560x1440, 3840x2160 (voir `branding/wallpaper/README-WALLPAPER.md`)
-- 🛠️ **Commandes simplifiées** : `uu` (mises à jour), `ii` (installer), `rr` (supprimer), `ss` (recherche), `nn` (nettoyage)
-- 🔐 **Droits sudo encadrés** : root verrouillé, commandes précises sans mot de passe pour les groupes `maintenance` et `helpdesk`
-- 🌐 **Brave** comme navigateur par défaut (dépôt officiel ajouté au build)
-- 📝 **Licence Craft (ArtCraft)** : **WordCraft** pour l'écriture de documents et **MailCraft** pour les mails, installés via Flatpak (`sudo owos-apps`). Ce sont les applications bureautique d'OwOs : LibreOffice n'est pas installé.
-- 📊 **ncdu** pour l'analyse d'espace disque
+1. Télécharger l'ISO `OwOs-<version>.iso` depuis la page des releases et vérifier l'empreinte :
+   ```bash
+   sha256sum OwOs-0.1.1.iso   # comparer avec l'empreinte publiée sur la release
+   ```
+2. Écrire l'ISO sur une clé USB d'au moins 8 Go (balenaEtcher, Rufus, ou `dd`) et démarrer la machine sur la clé.
+3. Suivre l'installateur (français, AZERTY, Europe/Paris, disque guidé), créer l'utilisateur.
+4. Au premier démarrage, se connecter en `root` sur la console : l'assistant se lance (diagnostic, questionnaire, installation du bureau). Puis `sudo reboot` pour la session graphique.
 
----
+Machine conseillée : 2 cœurs, 4 Go de RAM, 20 Go de disque. Une connexion Internet est nécessaire pour l'installation de l'environnement choisi.
 
-## 🛠️ Prérequis
+## Commandes simplifiées
 
-### Pour construire l'ISO
+| Tapez | Ce que ça fait |
+|---|---|
+| `uu` | Mettre à jour la liste des paquets et installer les mises à jour |
+| `uu -s` | Simuler la mise à jour (rien n'est installé) |
+| `ii <logiciel>` | Installer des logiciels |
+| `rr <logiciel>` | Supprimer des logiciels |
+| `ss <mot>` | Chercher des logiciels |
+| `nn` | Nettoyage (paquets inutiles + cache) |
+| `ncdu` | Analyser l'espace disque |
+| `info-pc` | Diagnostic matériel (ajouter `--json`) |
 
-Vous avez besoin d'une **machine Debian ou Ubuntu** avec :
+Opérations qui modifient le système : `sudo uu -y`, `sudo ii <logiciel>`, `sudo rr <logiciel>`, `sudo nn`. Journal des opérations : `/var/log/owos.log`.
 
-```bash
-apt update
-apt install -y git live-build debootstrap squashfs-tools xorriso gnupg
-```
+## Droits et sécurité
 
-### Pour tester
+- Le compte root est verrouillé : tout passe par `sudo`.
+- Les groupes `maintenance` et `helpdesk` ont des droits limités à des commandes précises, sans mot de passe : `uu`, `ii`, `rr`, `nn`, `owos-apply` pour la maintenance ; `info-pc`, `owos-questionnaire`, `owos-first-run` pour l'assistance.
+- Les commandes `sudo` sont journalisées.
 
-- **VM** : QEMU, VirtualBox, VMware
-- **Clé USB** : 8 Go minimum
-- **PC physique** : 2 Go RAM minimum (4 Go recommandé)
-
----
-
-## 📍 Construction de l'ISO
-
-### Étape 1 : Cloner le repo
-
-```bash
-git clone https://github.com/sashou03/OwOs-client-user.git
-cd OwOs
-```
-
-### Étape 2 : Exécuter le script de build
+## Applications Craft et KDE Connect
 
 ```bash
-chmod +x scripts/build.sh
-./scripts/build.sh
+sudo owos-apps --list   # applications disponibles
+sudo owos-apps          # installe WordCraft, MailCraft et le launcher
 ```
 
-Le script va :
-1. Vérifier les dépendances
-2. Configurer Live-Build
-3. Générer l'ISO (10-30 min selon votre machine)
+KDE Connect est installé automatiquement si l'utilisateur vient du Téléphone (11ᵉ question du questionnaire).
 
-➡️ L'ISO finale sera dans : `build/live-image-amd64.hybrid.iso`
-
----
-
-## 🖥️ Test de l'ISO
-
-### Option 1 : QEMU (rapide)
+## Relancer l'assistant
 
 ```bash
-qemu-system-x86_64 -cdrom build/live-image-amd64.hybrid.iso -m 2G -enable-kvm
+sudo rm /etc/owos/configured
+sudo owos-first-run
 ```
 
-### Option 2 : VirtualBox
+Questionnaire seul : `sudo owos-questionnaire --gui`. Application d'un choix : `sudo owos-apply --env gnome --profile bureautique`.
 
-1. Créer une nouvelle VM Linux (Debian 64-bit)
-2. Allouer 2 Go RAM minimum
-3. Attacher l'ISO comme disque optique
-4. Démarrer
+## Manuel et documentation
 
-### Option 3 : Clé USB bootable
-
-⚠️ **Attention** : cela effacera toutes les données sur la clé USB !
-
-```bash
-dd
-```
-
-Remplacez `/dev/sdX` par votre clé USB (vérifiez avec `lsblk`).
-
----
-
-## 🛠️ Outils OwOs
-
-### Diagnostic matériel
-
-```bash
-info-pc            # version lisible
-info-pc --json     # écrit /var/lib/owos/hwinfo.json (cpu, cores, RAM, GPU, type de disque)
-```
-
-### Questionnaire et moteur de score
-
-```bash
-owos-questionnaire   # 11 questions (usage, habitudes, système actuel : Windows/Mac/Linux/Téléphone/Aucun)
-owos-score           # exclut les environnements sous les seuils, score et classement
-owos-apply           # installe l'environnement recommandé + le profil de logiciels
-owos-first-run       # assistant de premier lancement (détection + questionnaire + application)
-```
-
-Le catalogue des environnements et ses seuils se règlent dans `build/config/includes.chroot/etc/owos/env-catalog.ini` (un environnement = 1 section : `min_ram_mib`, `min_cores`, poids de score). Les listes de logiciels par profil sont dans `etc/owos/profiles/` (bureautique, multimedia, jeu, developpement, admin-reseau).
-
-### Commandes simplifiées
-
-| Commande | Rôle | Exemple |
-|---|---|---|
-| `uu` | `apt update` + `apt upgrade` | `sudo uu -y` |
-| `ii` | installation | `sudo ii vlc` |
-| `rr` | suppression | `sudo rr vlc` |
-| `ss` | recherche | `ss editeur video` |
-| `nn` | nettoyage (`autoremove` + `clean`) | `sudo nn` |
-
-Les commandes de modification écrivent dans `/var/log/owos.log`. `-s` sur `uu` simule sans rien installer.
-
-### Droits sudo
-
-Root est verrouillé dans l'ISO ; les interventions passent par `sudo`. `etc/sudoers.d/owos` donne `NOPASSWD` **uniquement** sur les commandes OwOs :
-
-- groupe `maintenance` : `uu`, `ii`, `rr`, `nn`, `owos-apply`
-- groupe `helpdesk` : `info-pc`, `owos-questionnaire`, `owos-first-run`
-
-Validation obligatoire après modification : `sudo visudo -cf /etc/sudoers.d/owos`.
-
----
-
-## 🌐 Brave et applications Craft
-
-- **Brave** est le **navigateur par défaut** (Firefox n'est pas installé) : le dépôt officiel de Brave est ajouté par le hook `200-owos-brave.hook.chroot` (clé signée + ligne `sources.list.d`), le paquet `brave-browser` est installé au build, et Brave est défini comme navigateur par défaut (`update-alternatives` au build, `xdg-settings` au premier login). Les mises à jour de Brave arrivent avec `uu`. Version client standard : les fonctionnalités « entreprise » de Brave ne sont pas utilisées dans le projet.
-- **Craft apps** (WordCraft pour l'écriture de documents, MailCraft pour les mails, open source) : la remote Flatpak ArtCraft est enregistrée au build par le hook `300-owos-craft.hook.chroot` (`/etc/flatpak/remotes.d`) et les applications sont **embarquées dans l'ISO** (installation système au build). Si une application n'a pas pu être installée pendant le build, elle se rattrape au premier lancement :
-
-```bash
-sudo owos-apps --list      # voir les applications disponibles
-sudo owos-apps             # installe WordCraft, MailCraft et le launcher
-```
-
-`owos-apps` journalise dans `/var/log/owos.log` et est dans la liste NOPASSWD du groupe `maintenance`. MailCraft existe aussi en snap (`lunacd-mailcraft`) : la commande l'installe si snapd est présent.
-
----
-
-## 🚀 ISO prête à fonctionner (livrable clé en main)
-
-L'ISO est construite pour être donnée à un utilisateur final sans manipulation préalable :
-
-1. **Démarrage = debian-installer en mode texte** : l'ISO (`--debian-installer netinst`) démarre directement sur l'installateur Debian en français, clavier AZERTY, fuseau Europe/Paris. Aucun bureau n'est lancé au démarrage ; l'ISO est légère (~600 Mo) car les environnements ne sont pas embarqués.
-2. **Setup normal, sans choix d'environnement** : le préseed (`config/binary_debian-installer/preseed.cfg`) répond aux écrans (langue, clavier, disque guidé entier), laisse le mot de passe root et la création d'utilisateur interactifs, puis copie OwOs dans le système installé (`late_command` : scripts, sudoers, autostart, profils).
-3. **Après le setup : questionnaire, puis téléchargement de l'environnement choisi** : au premier login root sur la console, `/etc/profile.d/owos-first-run.sh` lance `owos-first-run` : diagnostic matériel, 11 questions, score, choix du bureau, `owos-apply` qui installe la tâche Debian correspondante (`task-gnome-desktop`, `task-xfce-desktop`...) + Brave + le profil de logiciels + les Craft apps. Marqueur `/etc/owos/configured` : il ne se relance pas à chaque boot.
-4. **Redémarrage : session graphique** : après l'installation de l'environnement, `systemctl set-default graphical.target` est posé ; au reboot, l'utilisateur se connecte sur le bureau choisi, avec le fond d'écran OwOs appliqué (`owos-wallpaper`).
-5. **Utilisateur prêt** : droits sudo encadrés (`etc/sudoers.d/owos`), commandes `uu ii rr ss nn`, `ncdu`, `info-pc`.
-6. **Applications livrées** : Brave (par défaut), WordCraft et MailCraft (licence Craft pour l'écriture et les mails — **pas de LibreOffice**), KDE Connect si l'utilisateur vient du téléphone.
-
----
-
-## 📥 Télécharger l'ISO (version 0.1.1)
-
-Les versions sont publiées comme **releases GitHub** avec l'ISO en pièce jointe :
-
-- **OwOs 0.1.1** : https://github.com/sashou03/OwOs-client-user/releases/latest (fichier `OwOs-0.1.1.iso`)
-- Nom de l'ISO produite par le build : `build/live-image-amd64.hybrid.iso` → renommée `OwOs-0.1.1.iso` pour la release
-- Toutes les releases : https://github.com/sashou03/OwOs-client-user/releases
-- Marqueur de version dans le système : `/etc/os-release` (`VERSION_ID="0.1.1"`) et `cat /etc/motd`
-
----
-
-## 📚 Structure du projet
-
-```
-OwOs/
-├── build/
-│   └── config/
-│       ├── hooks/
-│       │   ├── 100-owos-permissions.hook.chroot   # chmod scripts, sudoers 0440, root verrouillé
-│       │   ├── 200-owos-brave.hook.chroot         # dépôt Brave, installation, navigateur par défaut
-│       │   └── 300-owos-craft.hook.chroot         # remote Flatpak + Craft apps embarquées
-│       ├── package-lists/
-│       │   └── owos-desktop.list.chroot         # Outils de l'assistant (ISO légère, sans bureau)
-│       ├── binary_debian-installer/
-│       │   └── preseed.cfg                      # Préseed installeur mode texte (fr, clavier, disque guidé, copie d'OwOs)
-│       └── includes.chroot/
-│           ├── etc/
-│           │   ├── live/config.conf.d/10-user-setup.conf  # Groupes de l'utilisateur live
-│           │   ├── profile.d/owos-first-run.sh  # Assistant au premier login console
-│           │   ├── owos/env-catalog.ini         # Catalogue + seuils + poids (dont systeme_telephone)
-│           │   ├── owos/profiles/*.list         # Listes de logiciels par profil
-│           │   ├── sudoers.d/owos               # Droits sudo par profil
-│           │   ├── xdg/autostart/owos-first-run.desktop
-│           │   ├── xdg/autostart/owos-wallpaper.desktop
-│           │   └── skel/.config/owos-setup.sh   # Config thème + dock + fond d'écran
-│           └── usr/local/bin/
-│               ├── info-pc                      # Detection materiel -> JSON
-│               ├── owos-questionnaire           # Questionnaire 11 questions
-│               ├── owos-score                   # Moteur de score
-│               ├── owos-apply                   # Installation environnement + profil + Brave
-│               ├── owos-brave                   # Depot Brave + navigateur par defaut
-│               ├── owos-wallpaper               # Fond d'ecran OwOs (GNOME/XFCE/LXQt)
-│               ├── owos-first-run               # Assistant premier lancement
-│               ├── owos-apps                    # Installation Craft apps (Flatpak)
-│               └── uu ii rr ss nn               # Commandes simplifiees
-├── scripts/
-│   ├── build.sh                     # Script de build automatique
-│   ├── install-windows-support.sh   # Installation Wine / WinApps
-│   └── wine.reg
-└── README.md
-```
-
----
-
-## 🆘 FAQ
-
-### Comment personnaliser les paquets installés ?
-
-Éditez `build/config/package-lists/owos-desktop.list.chroot` et ajoutez/retirez des paquets.
-
-### Comment changer le thème ou le dock ?
-
-Éditez `build/config/includes.chroot/etc/skel/.config/owos-setup.sh`.
-
-### Comment mettre mon propre fond d'écran OwOs ?
-
-Générez le logo OwOs en PNG aux tailles **1920x1080** (standard), **2560x1440** (2K),
-**3840x2160** (4K), et déposez l'image ici :
-`build/config/includes.chroot/usr/local/share/backgrounds/owos-wallpaper.png`.
-`owos-wallpaper` l'applique au bureau (GNOME, XFCE, LXQt) à chaque login.
-Détails dans `branding/wallpaper/README-WALLPAPER.md`.
-
-### Ça ne marche pas !
-
-Vérifiez que :
-- Vous êtes sur Debian/Ubuntu
-- `live-build` est installé
-- Vous êtes connecté en root
-- Vous avez assez d'espace disque (5 Go minimum)
-
----
-
-## 🤝 Contribution
-
-Les contributions sont les bienvenues ! N'hésitez pas à :
-- Ouvrir une issue
-- Proposer une pull request
-- Partager vos idées
-
----
-
-## 📜 Licence
-
-OwOs est sous licence MIT. Utilisez-le librement !
-
----
-
-<div align="center">
-  <p>Fait avec ❤️ par <a href="https://github.com/sashou03">sashou03</a></p>
-</div>
+- [MANUEL-UTILISATEUR.md](MANUEL-UTILISATEUR.md) — manuel complet de l'utilisateur
+- [INSTALLATION.md](INSTALLATION.md) — guide d'installation
+- [versions/0.1.1.md](versions/0.1.1.md) — nouveautés de la 0.1.1
+- [versions/0.1.0.md](versions/0.1.0.md) — nouveautés de la 0.1.0
+- Site des versions : https://sashou03.github.io/OwOs-client-user/
+- Projet général : https://github.com/sashou03/OwOs
+- Signaler un problème : https://github.com/sashou03/OwOs-client-user/issues

@@ -1,10 +1,10 @@
 # Historique des versions OwOs Client
 
-Chaque version a sa page web dans `website/versions/` et sa release GitHub avec l'ISO.
+Chaque version a sa page web (`versions/0.1.1.html`, publié sur GitHub Pages), son readme de nouveautés (`versions/0.1.1.md`) et sa release GitHub avec l'ISO.
 
 ## 0.1.1 — 2026-12-28
 
-Version client. Page web : `website/versions/0.1.1.html` — release : `v0.1.1` (ISO `OwOs-0.1.1.iso`).
+Version client. Page web : https://sashou03.github.io/OwOs-client-user/versions/0.1.1.html — readme des nouveautés : [versions/0.1.1.md](versions/0.1.1.md) — release : `v0.1.1` (ISO `OwOs-0.1.1.iso`).
 
 **Ajouts**
 - Base Debian 13 (trixie)
@@ -14,7 +14,7 @@ Version client. Page web : `website/versions/0.1.1.html` — release : `v0.1.1` 
 - KDE Connect installé quand l'utilisateur vient du Téléphone
 - `owos-brave` : dépôt Brave + navigateur par défaut sur le système installé
 - `owos-wallpaper` + autostart : fond d'écran OwOs appliqué (GNOME gsettings, XFCE xfconf, LXQt pcmanfm-qt)
-- Page web par version (`website/index.html`, `website/versions/0.1.1.html`)
+- Page web par version (racine du dépôt : `index.html`, `versions/0.1.1.html`)
 
 **changements**
 - Le bureau n'est plus embarqué dans l'ISO : il est téléchargé et installé après le questionnaire (`task-*-desktop`), ISO allégée (plus de gnome-core ni apps GNOME)
@@ -29,7 +29,7 @@ Version client. Page web : `website/versions/0.1.1.html` — release : `v0.1.1` 
 
 ## 0.1.0 — 2026-12-27
 
-Version de base, dans le dépôt [sashou03/OwOs](https://github.com/sashou03/OwOs), release `v0.1.0`.
+Version de base. Readme des nouveautés : [versions/0.1.0.md](versions/0.1.0.md) — release `v0.1.0` dans le dépôt [sashou03/OwOs](https://github.com/sashou03/OwOs) (ISO `OwOs-0.1.0.iso`).
 
 - Session live Debian 12 + GNOME, questionnaire 10 questions (Zenity/whiptail), moteur de score
 - Commandes simplifiées `uu`, `ii`, `rr`, `ss`, `nn` + sudoers par groupes `maintenance` / `helpdesk`, root verrouillé
