@@ -1,20 +1,23 @@
 # Fond d'écran OwOs
 
-Le fond d'écran est fourni par le logo OwOs. L'image est installée dans le système :
+Le fond d'écran est l'image du cube en verre OwOs sur fond noir. L'image est installée dans le système :
 
 ```
 /usr/local/share/backgrounds/owos-wallpaper.png
 ```
 
-L'image est intégrée à la construction de l'ISO (dépôt privé de construction).
+Les fichiers sont dans `branding/wallpaper/` (versions pour le site) et dans le dépôt privé de construction (versions pour l'ISO).
 
-## Tailles à générer (PNG, ratio 16:9)
+## Fichiers disponibles
 
 | Usage | Taille | Fichier |
 |---|---|---|
 | Standard (Full HD, la plupart des écrans) | **1920 x 1080** | `owos-wallpaper.png` |
 | Écran 2K / QHD | **2560 x 1440** | `owos-wallpaper-2k.png` |
 | Écran 4K | **3840 x 2160** | `owos-wallpaper-4k.png` |
+| Aperçu pour le site | **1280 x 720** | `owos-wallpaper-preview.jpg` |
+
+Le logo est dans `branding/logo/` : `owos-logo-mark.png` (marque seule, fond transparent), `owos-logo-text.png` (marque + OWOS OPEN SYSTEM), `owos-logo-photo.jpg` (cube en verre), et les redimensionnements `owos-logo-mark-512/256/64.png`, `owos-logo-text-1024/512/64.png`, `owos-logo-photo-1024.jpg`.
 
 Recommandations :
 - Format **PNG**, compressé (moins de 1 Mo pour 1920x1080).
