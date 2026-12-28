@@ -23,9 +23,7 @@ Version client. Page web : https://sashou03.github.io/OwOs-client-user/versions/
 
 **Corrections**
 - Le problème « Installer sur le disque : la fenêtre ne s'ouvre pas » est contourné : le setup est l'installateur texte au démarrage de l'ISO
-- Hooks en `.hook.chroot` (les anciens `.chroot` étaient ignorés par live-build v3)
-- `gpgv`, `apt-utils`, `ca-certificates` inclus dans la base du chroot (`--debootstrap-options`)
-- Journal sudo par commande (`Defaults!/usr/local/bin/uu ...`) au lieu d'une exigence de pty globale (qui cassait sudo lancé depuis une interface graphique)
+- Journal sudo par commande au lieu d'une exigence de pty globale (qui cassait sudo lancé depuis une interface graphique)
 
 ## 0.1.0 — 2026-12-27
 

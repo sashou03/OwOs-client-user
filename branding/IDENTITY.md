@@ -30,10 +30,12 @@ Configuration personnalisée affichant "OwOs" avec palette monochrome (noir/blan
 
 Thème CSS personnalisé avec couleurs monochrome pour l'écran de connexion GNOME.
 
-## Fichiers concernés
+## Emplacements dans le système installé
 
-- `build/config/includes.chroot/etc/os-release`
-- `build/config/includes.chroot/etc/motd`
-- `build/config/includes.chroot/etc/hostname`
-- `build/config/includes.chroot/etc/skel/.config/neofetch/config.conf`
-- `build/config/includes.chroot/usr/share/gnome-shell/theme/owos-gdm.css`
+- `/etc/os-release` (nom et numéro de version d'OwOs)
+- `/etc/motd` (message de bienvenue sur la console)
+- `/etc/hostname` (`owos`)
+- `/etc/skel/.config/neofetch/config.conf` (affichage du logo dans `neofetch`)
+- `/usr/share/gnome-shell/theme/owos-gdm.css` (écran de connexion)
+
+Les fichiers de construction correspondants se trouvent dans le dépôt privé de construction.

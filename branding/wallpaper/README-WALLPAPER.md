@@ -6,8 +6,7 @@ Le fond d'écran est fourni par le logo OwOs. L'image est installée dans le sys
 /usr/local/share/backgrounds/owos-wallpaper.png
 ```
 
-Dans le dépôt, déposez le fichier ici :
-`build/config/includes.chroot/usr/local/share/backgrounds/owos-wallpaper.png`
+L'image est intégrée à la construction de l'ISO (dépôt privé de construction).
 
 ## Tailles à générer (PNG, ratio 16:9)
 
